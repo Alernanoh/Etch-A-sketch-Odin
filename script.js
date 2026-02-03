@@ -35,14 +35,22 @@ topButton.addEventListener('click', () => {
     console.log('Creating ' + userInput + 'x' + userInput + ' grid');
 
     container.innerHTML = '';
-    container.style.gridTemplateColumns = `repeat(${userInput}, 1fr)`;
-    container.style.gridTemplateRows = `repeat(${userInput}, 1fr)`;
+    const containerWidth = 900;
+    const cellSize = containerWidth / userInput;
+
+    container.style.gridTemplateColumns = `repeat(${userInput}, ${cellSize})`;
+    container.style.gridTemplateRows = `repeat(${userInput}, ${cellSize})`;
 
     const gridSize = userInput*userInput;
     for (let i = 0; i < gridSize; i++) {
         const div2 = document.createElement("div");
         div2.textContent = i + 1;
         div2.classList.add("item");
+
+        div2.style.width = `${cellSize}px`;
+        div2.style.height = `${cellSize}px`;
+        div2.style.fontSize = `${Math.max(8, cellSize/3)}px`;
+
         container.appendChild(div2);
     }
     mouseHover();
